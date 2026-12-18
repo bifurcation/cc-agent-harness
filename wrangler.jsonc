@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cc-agent-harness",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cc-commons-db",
+      "database_id": "fd91eda1-4dc1-4cd3-af75-ea8184d2e11d"
+    }
+  ],
+  "vars": {
+    "DEFAULT_PROVIDER": "google",
+    "DEFAULT_MODEL": "gemini-3.5-flash-lite"
+  }
+}

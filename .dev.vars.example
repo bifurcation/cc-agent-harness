@@ -1,0 +1,12 @@
+# Local secrets for `wrangler dev` (never commit this file).
+# Copy to `.dev.vars` and fill in one provider key to enable live pi-agent-core runs.
+# Without a key, the app runs in clearly labeled Demo Mode so you can explore the
+# multi-step loop and deterministic CC-0 / CC-BY usage tracking immediately.
+
+# GEMINI_API_KEY=...
+# OPENAI_API_KEY=...
+# ANTHROPIC_API_KEY=...
+
+# Optional overrides:
+# DEFAULT_PROVIDER=gemini
+# DEFAULT_MODEL=gemini-3.5-flash-lite

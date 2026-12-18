@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commons Citizen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">CC</div>
+          <h1>Commons Citizen</h1>
+        </div>
+
+        <nav class="nav-tabs" role="tablist" aria-label="Workspace views">
+          <button
+            class="nav-tab active"
+            data-view="chat"
+            role="tab"
+            aria-selected="true"
+            id="tab-chat"
+          >
+            Chat
+          </button>
+          <button
+            class="nav-tab"
+            data-view="archive"
+            role="tab"
+            aria-selected="false"
+            id="tab-archive"
+          >
+            Archive <span class="tab-count" id="archive-count">—</span>
+          </button>
+        </nav>
+
+        <div class="topbar-right">
+          <span id="status-dot" class="status-dot status-loading" title="Connecting…"></span>
+          <button
+            type="button"
+            id="clear-chat-btn"
+            class="icon-btn"
+            title="Start a new conversation"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span>New</span>
+          </button>
+          <button
+            type="button"
+            id="panel-toggle-btn"
+            class="icon-btn"
+            aria-expanded="false"
+            aria-controls="inspector-panel"
+            title="Show usage details"
+          >
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="currentColor" stroke-width="1.35" />
+              <line x1="10" y1="2.5" x2="10" y2="13.5" stroke="currentColor" stroke-width="1.35" />
+            </svg>
+            <span>Details</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat View -->
+      <main id="view-chat" class="view active chat-layout">
+        <section class="chat-column" aria-label="Conversation">
+          <div id="messages-scroll" class="messages-scroll">
+            <div id="empty-state" class="empty-state">
+              <h2>Ask the open archive.</h2>
+              <p class="empty-desc">
+                CC-BY sources used in a turn are automatically attributed.
+              </p>
+
+              <div class="prompt-chips" id="sample-prompts">
+                <button class="prompt-chip" data-prompt="Tell me about basalt, volcanoes, and geology in the archive.">
+                  Volcanoes &amp; basalt
+                </button>
+                <button class="prompt-chip" data-prompt="Tell me about nebulae and galaxies in the archive.">
+                  Nebulae &amp; galaxies
+                </button>
+                <button class="prompt-chip" data-prompt="Search CC-0 only records about astronomy, galaxies, and space.">
+                  Astronomy (CC-0 only)
+                </button>
+                <button class="prompt-chip" data-prompt="Compare botany and renewable energy entries in the archive.">
+                  Botany &amp; energy
+                </button>
+              </div>
+            </div>
+
+            <div id="messages-list" class="messages-list"></div>
+          </div>
+
+          <form id="chat-form" class="composer">
+            <div class="composer-inner">
+              <textarea
+                id="prompt-input"
+                rows="1"
+                placeholder="Ask a question…"
+                aria-label="Prompt"
+              ></textarea>
+              <button type="submit" id="send-btn" class="send-btn" aria-label="Send">
+                Send
+              </button>
+            </div>
+            <div class="composer-meta">
+              <span id="mode-caption" class="composer-caption"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right Rail: Hidden by default -->
+        <aside id="inspector-panel" class="inspector-column hidden" aria-label="Usage details">
+          <div class="inspector-header">
+            <div>
+              <h3>Usage Details</h3>
+              <p id="inspector-subtitle" class="inspector-sub">No turn selected</p>
+            </div>
+            <button type="button" id="panel-close-btn" class="close-btn" aria-label="Hide panel">×</button>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-card">
+              <span class="metric-value" id="metric-steps">0</span>
+              <span class="metric-label">Steps</span>
+            </div>
+            <div class="metric-card metric-ccby">
+              <span class="metric-value" id="metric-ccby">0</span>
+              <span class="metric-label">CC-BY</span>
+            </div>
+            <div class="metric-card metric-cc0">
+              <span class="metric-value" id="metric-cc0">0</span>
+              <span class="metric-label">CC-0</span>
+            </div>
+          </div>
+
+          <div class="inspector-scroll">
+            <div class="inspector-section">
+              <div class="section-title-row">
+                <h4>Attributed</h4>
+                <span class="pill pill-ccby">CC-BY</span>
+              </div>
+              <div id="usage-ccby-list" class="usage-list">
+                <p class="empty-mini">None this turn.</p>
+              </div>
+            </div>
+
+            <div class="inspector-section">
+              <div class="section-title-row">
+                <h4>No Attribution Needed</h4>
+                <span class="pill pill-cc0">CC-0</span>
+              </div>
+              <div id="usage-cc0-list" class="usage-list">
+                <p class="empty-mini">None this turn.</p>
+              </div>
+            </div>
+
+            <div class="inspector-section">
+              <div class="section-title-row">
+                <h4>Tool Trace</h4>
+                <span class="mono-dim" id="trace-count">0 calls</span>
+              </div>
+              <div id="trace-list" class="trace-list">
+                <p class="empty-mini">No tool calls yet.</p>
+              </div>
+            </div>
+
+            <div class="inspector-section inspector-settings">
+              <div class="section-title-row">
+                <h4>Settings</h4>
+              </div>
+              <label class="setting-row">
+                <span>Mode</span>
+                <select id="mode-select" class="compact-select" aria-label="Execution mode">
+                  <option value="auto">Auto</option>
+                  <option value="demo">Demo Loop</option>
+                  <option value="live">Live LLM</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Archive Browser View -->
+      <main id="view-archive" class="view archive-layout">
+        <div class="archive-toolbar">
+          <div class="archive-heading">
+            <h2>Archive</h2>
+            <p id="archive-stats-text" class="archive-sub">Loading…</p>
+          </div>
+          <div class="archive-filters">
+            <input
+              type="search"
+              id="archive-search"
+              class="search-input"
+              placeholder="Search archive…"
+            />
+            <div class="filter-pills" role="group" aria-label="License filter">
+              <button class="filter-pill active" data-license="all">All</button>
+              <button class="filter-pill" data-license="ccby">CC-BY</button>
+              <button class="filter-pill" data-license="cc0">CC-0</button>
+            </div>
+          </div>
+        </div>
+        <div id="archive-categories" class="category-bar"></div>
+        <div id="archive-grid" class="archive-grid"></div>
+      </main>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
