@@ -419,7 +419,7 @@ function renderAttributionBlockHtml(turn) {
 function renderMessages() {
   const hasTurns = state.turns.length > 0;
   els.emptyState.classList.toggle("hidden", hasTurns);
-  els.clearChatBtn.disabled = !hasTurns || state.streaming;
+  els.clearChatBtn.disabled = state.streaming;
 
   if (!hasTurns) {
     els.messagesList.innerHTML = "";
@@ -641,6 +641,7 @@ async function sendPrompt(promptText) {
   } finally {
     state.streaming = false;
     els.sendBtn.disabled = false;
+    els.clearChatBtn.disabled = false;
   }
 }
 
